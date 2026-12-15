@@ -29,10 +29,15 @@ jobs:
         with:
           node-version: 22
 
+      - name: Extraer las fuentes
+        run: unzip -q SaveArt_Practica2_fuentes.zip -d proyecto
+
       - name: Instalar paquetes
-        run: npm install
+        working-directory: proyecto
+        run: npm ci
 
       - name: Crear la versión web
+        working-directory: proyecto
         run: npm run build
 
       - name: Preparar GitHub Pages
@@ -41,8 +46,11 @@ jobs:
       - name: Subir los archivos compilados
         uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: proyecto/dist
 
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4

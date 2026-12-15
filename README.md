@@ -61,4 +61,5 @@ Abre en el navegador la dirección local que aparece. Para preparar una versión
 ## Publicación
 
 - Firebase Hosting: https://p2-saveart.web.app/
-- GitHub Pages: añade aquí la URL cuando la publicación esté comprobada.
+- GitHub Pages: https://github.com/kilian-k3/P2_SaveArt
+

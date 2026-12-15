@@ -51,15 +51,3 @@ jobs:
       - name: Publicar
         id: publish
         uses: actions/deploy-pages@v4
-
-      - name: Subir los archivos compilados
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: proyecto/dist
-
-      - name: Publicar
-        id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Publicar
-        id: deployment
-        uses: actions/deploy-pages@v4

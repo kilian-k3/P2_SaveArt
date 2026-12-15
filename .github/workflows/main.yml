@@ -18,7 +18,7 @@ jobs:
   build-and-deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.publish.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Obtener el proyecto
@@ -42,6 +42,15 @@ jobs:
 
       - name: Preparar GitHub Pages
         uses: actions/configure-pages@v5
+
+      - name: Subir los archivos compilados
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: proyecto/dist
+
+      - name: Publicar
+        id: publish
+        uses: actions/deploy-pages@v4
 
       - name: Subir los archivos compilados
         uses: actions/upload-pages-artifact@v4

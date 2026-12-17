@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t d">
+  <title id="t">Turno de noche</title><desc id="d">Horizonte nocturno de edificios de colores iluminados.</desc>
+  <rect width="800" height="600" rx="30" fill="#171833"/><circle cx="615" cy="153" r="78" fill="#71e7dc"/>
+  <path d="M45 600V304h147v296M211 600V226h184v374M411 600V345h127v255M553 600V265h197v335" fill="#232650" stroke="#ff8c76" stroke-width="7"/>
+  <g fill="#ffc66e"><path d="M83 346h28v42H83zM135 346h28v42h-28zM260 270h32v47h-32zM323 270h32v47h-32zM590 308h31v44h-31zM658 308h31v44h-31z"/></g>
+  <g fill="#71e7dc"><path d="M83 420h28v42H83zM135 420h28v42h-28zM260 355h32v47h-32zM323 355h32v47h-32zM590 388h31v44h-31zM658 388h31v44h-31z"/></g>
+  <path d="M0 536h800" stroke="#6de2da" stroke-width="8"/>
+</svg>

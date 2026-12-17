@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t d">
+  <title id="t">Un jardín inventado</title><desc id="d">Un jardín con montañas suaves, árboles de formas redondas y flores amarillas.</desc>
+  <rect width="800" height="600" rx="30" fill="#d9f0d0"/><circle cx="615" cy="136" r="66" fill="#ffc66e"/>
+  <path d="M0 357 180 177l184 195 161-151 275 215v164H0Z" fill="#a9c8a1"/><path d="M0 429 187 281l203 182 175-143 235 164v133H0Z" fill="#668f79"/>
+  <g fill="#2c654f"><path d="M72 488v-136c0-64 97-64 97 0v136zM234 499V330c0-78 116-78 116 0v169zM478 500V343c0-76 114-76 114 0v157zM650 495v-119c0-57 85-57 85 0v119z"/></g>
+  <g fill="#d2ec8e"><circle cx="120" cy="343" r="55"/><circle cx="292" cy="316" r="68"/><circle cx="535" cy="329" r="61"/><circle cx="692" cy="375" r="46"/></g>
+  <path d="M0 529c178-33 312-22 454 6 130 25 240 22 346-1v66H0z" fill="#d6a579"/>
+  <g stroke="#fff0c5" stroke-width="7" stroke-linecap="round"><path d="M406 529v-89M433 533v-57M376 536v-48"/></g>
+  <g fill="#ffcf73"><circle cx="406" cy="435" r="18"/><circle cx="433" cy="467" r="16"/><circle cx="376" cy="479" r="14"/></g>
+</svg>

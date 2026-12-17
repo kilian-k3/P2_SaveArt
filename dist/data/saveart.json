@@ -1,0 +1,42 @@
+{
+  "temas": [
+    {
+      "id": "cyberpunk",
+      "titulo": "Cyberpunk",
+      "frase": "Ciudades que laten después de medianoche.",
+      "alt": "Ilustración original de una ciudad geométrica bajo un sol de neón.",
+      "cover": "arte/cyberpunk.svg",
+      "color": "#71e7dc",
+      "prompts": ["Dibuja una ciudad que solo aparece cuando llueve.", "¿Qué color tendría el silencio en el futuro?", "Inventa un cartel para una calle imposible."]
+    },
+    {
+      "id": "surrealismo",
+      "titulo": "Surrealismo",
+      "frase": "Sueños con reglas propias.",
+      "alt": "Ilustración original de un ojo rodeado de formas flotantes.",
+      "cover": "arte/surrealismo.svg",
+      "color": "#ffc66e",
+      "prompts": ["Dibuja un objeto que recuerde algo que nunca ocurrió.", "¿Qué pasaría si las sombras tuvieran plantas?", "Une dos cosas que nunca deberían encontrarse."]
+    },
+    {
+      "id": "naturalismo",
+      "titulo": "Naturalismo",
+      "frase": "Pequeños mundos que respiran.",
+      "alt": "Ilustración original de hojas, flores y una luna luminosa.",
+      "cover": "arte/naturalismo.svg",
+      "color": "#c4ef88",
+      "prompts": ["Dibuja una planta inventada y el lugar donde viviría.", "¿Cómo sería un jardín que crece bajo el agua?", "Retrata una hoja como si fuese un mapa."]
+    }
+  ],
+  "obras": [
+    { "id": "demo-01", "titulo": "Turno de noche", "alias": "TintaNube", "tema": "cyberpunk", "descripcion": "una ciudad de otra hora", "cover": "arte/obra-ciudad.svg", "alt": "Ventanas de colores en edificios altos, con una luna turquesa." },
+    { "id": "demo-02", "titulo": "El jardín del reloj", "alias": "Marea", "tema": "surrealismo", "descripcion": "un sueño que se repite", "cover": "arte/obra-reloj.svg", "alt": "Un reloj naranja rodeado de formas azules y una pequeña planta." },
+    { "id": "demo-03", "titulo": "Bosque mínimo", "alias": "Nori", "tema": "naturalismo", "descripcion": "un paisaje para respirar", "cover": "arte/obra-bosque.svg", "alt": "Árboles verdes geométricos frente a montañas y un cielo claro." },
+    { "id": "demo-04", "titulo": "Sueño eléctrico", "alias": "TintaNube", "tema": "surrealismo", "descripcion": "una imagen que cambia", "cover": "arte/surrealismo.svg", "alt": "Composición de un ojo y formas flotantes en tonos cálidos." }
+  ],
+  "mensajes": [
+    { "id": "msg-demo-1", "alias": "Marea", "texto": "Hoy he probado a dibujar con solo tres colores. Cambia bastante el ritmo.", "hora": "10:12", "demo": true },
+    { "id": "msg-demo-2", "alias": "TintaNube", "texto": "Me gusta cuando una idea ajena se convierte en algo distinto.", "hora": "10:26", "demo": true },
+    { "id": "msg-demo-3", "alias": "Nori", "texto": "¿Qué sonido tendría este paisaje si pudiera escucharse?", "hora": "10:43", "demo": true }
+  ]
+}

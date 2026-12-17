@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t d">
+  <title id="t">Ojo de otro sueño</title><desc id="d">Un ojo expresivo flota entre formas redondas de color naranja, violeta y azul.</desc>
+  <rect width="800" height="600" rx="30" fill="#29204a"/><circle cx="215" cy="169" r="83" fill="#ff916f"/><circle cx="635" cy="421" r="116" fill="#6ddbd3"/>
+  <path d="M106 331c74-125 203-179 337-160 114 17 190 80 251 169-80 116-207 174-339 153-105-17-189-74-249-162Z" fill="#f7efdc"/>
+  <ellipse cx="400" cy="335" rx="102" ry="116" fill="#ffbd57"/><ellipse cx="400" cy="335" rx="49" ry="72" fill="#412e74"/><circle cx="416" cy="314" r="15" fill="#fffdf6"/>
+  <path d="M90 95c91 22 119 86 102 163M683 105c-65 36-77 90-48 142M127 488c68-38 105-29 150 3" fill="none" stroke="#ffc66e" stroke-width="14" stroke-linecap="round"/>
+  <path d="m571 131 19 41 45 4-35 29 10 43-39-23-39 23 10-43-35-29 45-4z" fill="#e97b9b"/>
+  <circle cx="250" cy="464" r="23" fill="#ff916f"/><circle cx="617" cy="255" r="17" fill="#ff916f"/>
+</svg>

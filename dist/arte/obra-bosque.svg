@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t d">
+  <title id="t">Bosque mínimo</title><desc id="d">Pequeños árboles verde oscuro frente a colinas de tonos claros.</desc>
+  <rect width="800" height="600" rx="30" fill="#e3f1d3"/><circle cx="622" cy="140" r="64" fill="#ffc66e"/>
+  <path d="m0 367 193-183 191 177 161-129 255 186v182H0z" fill="#9bbc95"/><path d="M0 436c185-92 333-16 498-42 115-18 195-89 302-54v260H0z" fill="#477b63"/>
+  <g fill="#1f5645"><path d="m118 390 59-112 59 112h-33v115h-52V390zM311 402l70-139 70 139h-39v116h-62V402zM558 394l59-118 59 118h-35v112h-51V394z"/></g>
+  <path d="M0 525c165-42 292 15 425 9 128-7 240-62 375-16v82H0z" fill="#c6dca6"/>
+  <g fill="#f7efdc"><circle cx="205" cy="507" r="7"/><circle cx="496" cy="544" r="9"/><circle cx="706" cy="501" r="8"/></g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t d">
+  <title id="t">El jardín del reloj</title><desc id="d">Un reloj sin números flota junto a una planta en un paisaje de formas ondulantes.</desc>
+  <rect width="800" height="600" rx="30" fill="#e7b58a"/><path d="M0 383c115-84 192-89 305-15s181 79 276 12 145-90 219-58v278H0z" fill="#514574"/>
+  <path d="M0 474c114-83 227-42 338 26s238 72 462-38v138H0z" fill="#6a9d9a"/>
+  <circle cx="421" cy="285" r="134" fill="#ffcf73" stroke="#392e5b" stroke-width="13"/>
+  <circle cx="421" cy="285" r="10" fill="#392e5b"/><path d="M421 285V198M421 285l68 39" stroke="#392e5b" stroke-width="12" stroke-linecap="round"/>
+  <path d="M175 494c14-67 47-89 92-103m-92 103c4-49-11-76-48-97m49 97c30-41 64-52 100-41" fill="none" stroke="#e9efae" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="627" cy="151" r="39" fill="#ed7e79"/><circle cx="655" cy="466" r="21" fill="#ffc66e"/>
+</svg>

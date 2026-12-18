@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t d">
+  <title id="t">Ciudad de neón</title><desc id="d">Edificios geométricos turquesa y coral bajo un sol rosa.</desc>
+  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#20143d"/><stop offset="1" stop-color="#131b35"/></linearGradient><linearGradient id="sun"><stop stop-color="#ff8f70"/><stop offset="1" stop-color="#ffcf73"/></linearGradient></defs>
+  <rect width="800" height="600" rx="30" fill="url(#bg)"/><circle cx="577" cy="179" r="110" fill="url(#sun)"/>
+  <path d="M0 447 113 357l66 40 108-153 83 85 89-126 97 112 74-82 170 131v236H0Z" fill="#252b5b"/>
+  <path d="M70 600V325h133v275M234 600V245h138v355M400 600V352h123v248M550 600V272h118v328M689 600V390h111v210" fill="#10172f" stroke="#53dcd5" stroke-width="7"/>
+  <g fill="#ff8d7c"><path d="M96 363h24v38H96zM148 363h24v38h-24zM258 286h27v43h-27zM320 286h27v43h-27zM575 314h24v40h-24zM629 314h24v40h-24z"/></g>
+  <g fill="#71e7dc"><path d="M96 430h24v38H96zM148 430h24v38h-24zM258 367h27v43h-27zM320 367h27v43h-27zM575 400h24v40h-24zM629 400h24v40h-24z"/></g>
+  <path d="M0 522h800" stroke="#ffc66e" stroke-width="5" opacity=".8"/><path d="M284 600 400 482l121 118" fill="#20294b" stroke="#ffc66e" stroke-width="5"/>
+</svg>

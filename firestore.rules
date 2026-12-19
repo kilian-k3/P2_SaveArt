@@ -1,0 +1,63 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // PERFIL DE USUARIOS
+    match /users/{uid} {
+
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.email == request.auth.token.email;
+
+      allow read, delete: if request.auth != null
+        && request.auth.uid == uid;
+
+      allow update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.email == resource.data.email;
+
+      // OBRAS GUARDADAS
+      match /works/{workId} {
+
+        allow read, delete: if request.auth != null
+          && request.auth.uid == uid;
+
+        allow create, update: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.ownerUid == uid;
+      }
+    }
+
+    // MURO PÚBLICO DE SAVEART
+    match /posts/{postId} {
+
+      // Todos los usuarios registrados pueden leer.
+      allow read: if request.auth != null;
+
+      // Crear publicaciones.
+      allow create: if request.auth != null
+
+        && request.resource.data.uid == request.auth.uid
+
+        && request.resource.data.alias is string
+        && request.resource.data.alias.size() > 0
+        && request.resource.data.alias.size() <= 24
+
+        && request.resource.data.texto is string
+        && request.resource.data.texto.size() > 0
+        && request.resource.data.texto.size() <= 180
+
+        && request.resource.data.hora is string
+
+        && request.resource.data.createdAt == request.time;
+
+      // No se permite modificar publicaciones.
+      allow update: if false;
+
+      // Cada usuario puede eliminar sus publicaciones.
+      allow delete: if request.auth != null
+        && resource.data.uid == request.auth.uid;
+    }
+  }
+}

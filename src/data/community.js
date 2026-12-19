@@ -244,6 +244,38 @@ export function useCommunity() {
 
   // Publicar un mensaje en el muro compartido.
   async function sendMessage(message) {
+  const uid = account.user?.uid
+
+  if (!uid) {
+    state.lastNotice = 'Inicia sesión para publicar mensajes.'
+    return false
+  }
+
+  try {
+    console.log('Proyecto Firebase:', db.app.options.projectId)
+    console.log('Usuario conectado:', uid)
+    console.log('Intentando publicar mensaje...')
+
+    const documentRef = await addDoc(collection(db, 'posts'), {
+      uid,
+      alias: message.alias,
+      texto: message.texto,
+      hora: message.hora,
+      createdAt: serverTimestamp(),
+    })
+
+    console.log('Mensaje guardado correctamente:', documentRef.path)
+
+    state.lastNotice = 'Mensaje publicado correctamente.'
+    return true
+
+  } catch (error) {
+    console.error('ERROR PUBLICANDO:', error)
+
+    state.lastNotice = `Error: ${error.code || error.message}`
+    return false
+  }
+}
     const uid = account.user?.uid
 
     if (!uid) {

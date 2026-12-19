@@ -1,4 +1,5 @@
 import { computed, reactive, watch } from 'vue'
+
 import {
   collection,
   deleteDoc,
@@ -20,6 +21,7 @@ const STORE_KEYS = {
   favorites: 'saveart.favorites.v1',
 }
 
+// Leer datos del almacenamiento local.
 function read(key, fallback) {
   try {
     const value = localStorage.getItem(key)
@@ -29,6 +31,7 @@ function read(key, fallback) {
   }
 }
 
+// Guardar datos en el almacenamiento local.
 function persist(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value))
@@ -50,9 +53,13 @@ const state = reactive({
 let worksLoadId = 0
 let messagesUnsubscribe = null
 
-// Cargar las obras del usuario desde Firebase.
+// ==========================================
+// CARGAR LAS OBRAS DEL USUARIO DESDE FIREBASE
+// ==========================================
+
 watch(
   () => [account.user?.uid || null, account.ready],
+
   async ([uid, ready]) => {
     const loadId = ++worksLoadId
 
@@ -78,6 +85,7 @@ watch(
         id: savedDoc.id,
         owned: true,
       }))
+
     } catch (error) {
       console.error('Error cargando obras:', error)
 
@@ -85,30 +93,41 @@ watch(
         state.lastNotice =
           'No se pudieron cargar tus obras. Revisa las reglas de Firestore.'
       }
+
     } finally {
       if (loadId === worksLoadId) {
         state.worksReady = true
       }
     }
   },
+
   { immediate: true }
 )
 
-// Mantener el alias del usuario.
+// ==========================================
+// MANTENER EL ALIAS DEL USUARIO
+// ==========================================
+
 watch(
   () => [account.user?.uid || null, account.alias],
+
   ([uid, alias]) => {
     if (!uid || !alias) return
 
     state.profile = alias
     persist(STORE_KEYS.profile, alias)
   },
+
   { immediate: true }
 )
 
-// Escuchar las publicaciones compartidas en tiempo real.
+// ==========================================
+// ESCUCHAR LAS PUBLICACIONES EN TIEMPO REAL
+// ==========================================
+
 watch(
   () => [account.user?.uid || null, account.ready],
+
   ([uid, ready]) => {
     if (messagesUnsubscribe) {
       messagesUnsubscribe()
@@ -126,24 +145,33 @@ watch(
 
     messagesUnsubscribe = onSnapshot(
       messagesQuery,
+
       (snapshot) => {
         state.messages = snapshot.docs.map((messageDoc) => ({
           id: messageDoc.id,
           ...messageDoc.data(),
         }))
       },
+
       (error) => {
         console.error('Error cargando el muro:', error)
+
         state.lastNotice =
           'No se pudieron cargar los mensajes del muro.'
       }
     )
   },
+
   { immediate: true }
 )
 
+// ==========================================
+// COMPOSABLE PRINCIPAL
+// ==========================================
+
 export function useCommunity() {
 
+  // Establecer el perfil.
   function setProfile(alias) {
     const cleanAlias = alias.trim().slice(0, 24)
 
@@ -155,6 +183,7 @@ export function useCommunity() {
     return true
   }
 
+  // Eliminar el perfil local.
   function clearProfile() {
     state.profile = null
 
@@ -163,12 +192,17 @@ export function useCommunity() {
     } catch {}
   }
 
-  // Guardar una obra.
+  // ==========================================
+  // GUARDAR UNA OBRA
+  // ==========================================
+
   async function saveWork(work) {
     const uid = account.user?.uid
 
     if (!uid) {
-      state.lastNotice = 'Inicia sesión para guardar obras en tu cuenta.'
+      state.lastNotice =
+        'Inicia sesión para guardar obras en tu cuenta.'
+
       return false
     }
 
@@ -185,6 +219,7 @@ export function useCommunity() {
     if (size > 900 * 1024) {
       state.lastNotice =
         'Esta obra es demasiado grande para Firestore.'
+
       return false
     }
 
@@ -196,20 +231,30 @@ export function useCommunity() {
 
       state.works = [
         record,
-        ...state.works.filter((saved) => saved.id !== work.id),
+        ...state.works.filter(
+          (saved) => saved.id !== work.id
+        ),
       ]
 
-      state.lastNotice = 'Tu obra quedó guardada en SaveArt.'
+      state.lastNotice =
+        'Tu obra quedó guardada en SaveArt.'
+
       return true
 
     } catch (error) {
       console.error('Error guardando obra:', error)
-      state.lastNotice = 'No se pudo guardar la obra.'
+
+      state.lastNotice =
+        'No se pudo guardar la obra.'
+
       return false
     }
   }
 
-  // Eliminar una obra.
+  // ==========================================
+  // ELIMINAR UNA OBRA
+  // ==========================================
+
   async function deleteWork(id) {
     const uid = account.user?.uid
 
@@ -228,85 +273,106 @@ export function useCommunity() {
 
     } catch (error) {
       console.error('Error eliminando obra:', error)
-      state.lastNotice = 'No se pudo eliminar la obra.'
+
+      state.lastNotice =
+        'No se pudo eliminar la obra.'
+
       return false
     }
   }
 
-  // Marcar o quitar favoritos.
+  // ==========================================
+  // GESTIONAR FAVORITOS
+  // ==========================================
+
   function toggleFavorite(id) {
     state.favorites = state.favorites.includes(id)
-      ? state.favorites.filter((item) => item !== id)
+      ? state.favorites.filter(
+          (item) => item !== id
+        )
       : [...state.favorites, id]
 
     persist(STORE_KEYS.favorites, state.favorites)
   }
 
-  // Publicar un mensaje en el muro compartido.
+  // ==========================================
+  // PUBLICAR MENSAJES EN EL MURO
+  // ==========================================
+
   async function sendMessage(message) {
-  const uid = account.user?.uid
-
-  if (!uid) {
-    state.lastNotice = 'Inicia sesión para publicar mensajes.'
-    return false
-  }
-
-  try {
-    console.log('Proyecto Firebase:', db.app.options.projectId)
-    console.log('Usuario conectado:', uid)
-    console.log('Intentando publicar mensaje...')
-
-    const documentRef = await addDoc(collection(db, 'posts'), {
-      uid,
-      alias: message.alias,
-      texto: message.texto,
-      hora: message.hora,
-      createdAt: serverTimestamp(),
-    })
-
-    console.log('Mensaje guardado correctamente:', documentRef.path)
-
-    state.lastNotice = 'Mensaje publicado correctamente.'
-    return true
-
-  } catch (error) {
-    console.error('ERROR PUBLICANDO:', error)
-
-    state.lastNotice = `Error: ${error.code || error.message}`
-    return false
-  }
-}
     const uid = account.user?.uid
 
     if (!uid) {
-      state.lastNotice = 'Inicia sesión para publicar mensajes.'
+      state.lastNotice =
+        'Inicia sesión para publicar mensajes.'
+
       return false
     }
 
     try {
-      await addDoc(collection(db, 'posts'), {
-        uid,
-        alias: message.alias,
-        texto: message.texto,
-        hora: message.hora,
-        createdAt: serverTimestamp(),
-      })
+      console.log(
+        'Proyecto Firebase:',
+        db.app.options.projectId
+      )
+
+      console.log(
+        'Usuario conectado:',
+        uid
+      )
+
+      console.log(
+        'Intentando publicar mensaje...'
+      )
+
+      const documentRef = await addDoc(
+        collection(db, 'posts'),
+        {
+          uid,
+          alias: message.alias,
+          texto: message.texto,
+          hora: message.hora,
+          createdAt: serverTimestamp(),
+        }
+      )
+
+      console.log(
+        'Mensaje guardado correctamente:',
+        documentRef.path
+      )
+
+      state.lastNotice =
+        'Mensaje publicado correctamente.'
 
       return true
 
     } catch (error) {
-      console.error('Error publicando mensaje:', error)
-      state.lastNotice = 'No se pudo publicar el mensaje.'
+      console.error(
+        'ERROR PUBLICANDO:',
+        error
+      )
+
+      state.lastNotice =
+        `Error: ${error.code || error.message}`
+
       return false
     }
   }
 
+  // ==========================================
+  // DATOS Y FUNCIONES DISPONIBLES
+  // ==========================================
+
   return {
     profile: computed(() => state.profile),
+
     works: computed(() => state.works),
+
     worksReady: computed(() => state.worksReady),
+
     messages: computed(() => state.messages),
+
     favorites: computed(() => state.favorites),
+
     lastNotice: computed(() => state.lastNotice),
 
     setProfile,
@@ -318,8 +384,14 @@ export function useCommunity() {
   }
 }
 
+// ==========================================
+// CONFIGURACIÓN DE ANIMACIONES
+// ==========================================
+
 export const motion = reactive({
   paused:
     typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches,
 })

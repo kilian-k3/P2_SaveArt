@@ -15,7 +15,7 @@ Web publicada en Firebase Hosting: https://p2-saveart.web.app/
 4. Dibuja con pincel, cambia el color o el grosor, usa el borrador y añade sellos. También puedes deshacer o limpiar el lienzo.
 5. Guarda la obra para encontrarla en **Mis obras**. Desde allí puedes volver a abrirla, editarla o eliminarla.
 6. La **Galería** muestra obras de ejemplo. Puedes filtrarlas y marcar favoritas.
-7. En el **Muro** puedes dejar una frase breve para el taller.
+7. En el **Chat** puedes enviar mensajes que aparecen en tiempo real para las demás personas conectadas.
 
 La portada y los ejemplos se pueden ver sin cuenta. Las herramientas y las demás secciones requieren iniciar sesión. La sesión dura mientras la pestaña permanece abierta; al cerrar la pestaña, la web volverá a pedir el acceso.
 
